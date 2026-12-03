@@ -226,7 +226,7 @@ const $=s=>document.querySelector(s);
 setInterval(()=>{const h=document.createElement('div');h.className='fh';h.textContent=['💗','💖','💕','💗'][Math.random()*4|0];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';$('#hearts').appendChild(h);setTimeout(()=>h.remove(),15000)},500);
 
 // Runaway "No" button
-const no=$('#noBtn'),yes=$('#yesBtn'),texts=['Hayır','Emin misin?','Bi düşün','Lütfen ','Yapma ama','Kıyma bana 🖤','Tamam artık bas Evet'];
+const no=$('#noBtn'),yes=$('#yesBtn'),texts=['Hayır','Emin misin?','Bi düşün','Lütfen','İNADI BIRAK'];
 let n=0,scale=1;
 let tries=0,lastT=0;function run(e){e.preventDefault();const now=Date.now();if(now-lastT>350){tries++;lastT=now;if(tries>10){$('#redNote').classList.add('show')}}n++;no.textContent=texts[Math.min(n,texts.length-1)];scale+=.18;yes.style.transform=`scale(${scale})`;
  const r=$('#btnRow').getBoundingClientRect();no.style.position='absolute';
