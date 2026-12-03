@@ -54,19 +54,19 @@ nav a i{display:block;font-style:normal;font-size:1.3rem}
 #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#4a0f2e 0,#1d0613 55%,#0b0207 100%);transition:opacity 1.2s ease,visibility 1.2s}
 #intro.out{opacity:0;visibility:hidden}
 #rose{width:min(88vw,62vh,420px);height:auto;max-height:68dvh;overflow:visible;filter:drop-shadow(0 0 40px rgba(255,60,120,.45))}
-.stem{stroke-dasharray:340;stroke-dashoffset:340;animation:grow 2s ease-out .2s forwards}
+.stem{stroke-dasharray:340;stroke-dashoffset:340;animation:grow 3s ease-out .2s forwards}
 @keyframes grow{to{stroke-dashoffset:0}}
 .thorn{opacity:0;animation:fadein .6s ease 1.6s forwards}
 .leafg{transform-box:fill-box;opacity:0;animation:leafin 1.2s cubic-bezier(.2,.9,.3,1.2) forwards}
-.l1{transform-origin:0% 50%;animation-delay:1.5s}
-.l2{transform-origin:100% 50%;animation-delay:1.8s}
+.l1{transform-origin:0% 50%;animation-delay:2.2s}
+.l2{transform-origin:100% 50%;animation-delay:2.7s}
 @keyframes leafin{from{opacity:0;transform:scale(0) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-.sepals{opacity:0;animation:fadein .8s ease 2s forwards}
+.sepals{opacity:0;animation:fadein 1s ease 3s forwards}
 @keyframes fadein{to{opacity:1}}
-.layer{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0) rotate(-40deg);opacity:0;animation:bloom 1.8s cubic-bezier(.2,.8,.2,1.15) forwards}
-.lay1{animation-delay:2.2s}.lay2{animation-delay:2.9s}.lay3{animation-delay:3.5s}.lay4{animation-delay:4.1s}
-@keyframes bloom{60%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}
-.intro-text{text-align:center;margin-top:6px;opacity:0;animation:fadein 1.2s ease 4.8s forwards}
+.layer{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.05) rotate(-70deg);opacity:0;animation:bloom 4s cubic-bezier(.3,.1,.2,1) forwards}
+.lay4{animation-delay:3.2s}.lay3{animation-delay:4.2s}.lay2{animation-delay:6s}.lay1{animation-delay:8s}
+@keyframes bloom{0%{opacity:0}15%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}
+.intro-text{text-align:center;margin-top:6px;opacity:0;animation:fadein 1.5s ease 12s forwards}
 .intro-script{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#ffd6e4;text-shadow:0 0 22px rgba(255,80,140,.7)}
 .enter{margin-top:12px;background:none;border:1.5px solid rgba(255,214,228,.6);color:#ffd6e4;border-radius:30px;padding:11px 34px;font:600 .95rem 'Plus Jakarta Sans';letter-spacing:.1em;cursor:pointer}
 .enter:active{transform:scale(.95)}
@@ -214,10 +214,10 @@ const $=s=>document.querySelector(s);
 // Rose intro
 (()=>{const intro=$('#intro');document.body.style.overflow='hidden';
  for(let i=0;i<50;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';$('#stars').appendChild(s)}
- setTimeout(()=>{const f=$('#fall');setInterval(()=>{if(intro.classList.contains('out'))return;const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--rot',(Math.random()*720)+'deg');p.style.animationDuration=(5+Math.random()*4)+'s';f.appendChild(p);setTimeout(()=>p.remove(),9500)},350)},4500);
+ setTimeout(()=>{const f=$('#fall');setInterval(()=>{if(intro.classList.contains('out'))return;const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--rot',(Math.random()*720)+'deg');p.style.animationDuration=(5+Math.random()*4)+'s';f.appendChild(p);setTimeout(()=>p.remove(),9500)},450)},8000);
  const close=()=>{intro.classList.add('out');document.body.style.overflow='';sessionStorage.setItem('seen','1')};
  $('#enterBtn').onclick=close;
- if(sessionStorage.getItem('seen'))intro.classList.add('out'),document.body.style.overflow='';
+ 
 })();
 
 // Floating hearts background
