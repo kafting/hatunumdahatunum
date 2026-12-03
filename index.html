@@ -259,12 +259,25 @@ $('#startGame').onclick=()=>{if(running)return;running=true;score=0;$('#sc').tex
  timer=setInterval(()=>{t--;$('#startGame').textContent='⏱ '+t;if(t<=0){clearInterval(timer);clearInterval(spawn);running=false;$('#startGame').textContent='Tekrar Oyna';
   const b=Math.max(+localStorage.getItem('best')||0,score);localStorage.setItem('best',b);$('#best').textContent=b;g.innerHTML='';alert('Süre bitti! '+Math.max(score,0)+' öpücük yakaladın 💗')}},1000)};
 
-// Message wall (stored on this device)
-function renderWall(){const a=JSON.parse(localStorage.getItem('wall')||'[]');$('#wall').innerHTML=a.map(m=>`<div class="msg"><b>${esc(m.w)}</b>: ${esc(m.t)}<small>${m.d}</small></div>`).join('')}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('#send').onclick=()=>{const w=$('#who').value.trim()||'Anonim',t=$('#txt').value.trim();if(!t)return;
- const a=JSON.parse(localStorage.getItem('wall')||'[]');a.unshift({w,t,d:new Date().toLocaleString('tr-TR')});localStorage.setItem('wall',JSON.stringify(a.slice(0,50)));$('#txt').value='';renderWall()};
-renderWall();
+// Shared message wall
+const API='https://blof-online.onrender.com/api/hatun-notes';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#who').value=localStorage.getItem('who')||'';
+$('#who').addEventListener('input',()=>localStorage.setItem('who',$('#who').value));
+function renderWall(a){
+ if(!a||!a.length){$('#wall').innerHTML='<p class="sub" style="margin-top:12px;font-size:.9rem">Henüz not yok, ilk notu sen bırak 💗</p>';return}
+ $('#wall').innerHTML=a.map(m=>`<div class="msg"><b>${esc(m.w)}</b>: ${esc(m.t)}<small>${esc(m.d)}</small></div>`).join('')}
+async function loadWall(){
+ try{const r=await fetch(API);if(!r.ok)throw 0;const d=await r.json();localStorage.setItem('wall',JSON.stringify(d));renderWall(d)}
+ catch{const c=JSON.parse(localStorage.getItem('wall')||'[]');if(c.length)renderWall(c);else $('#wall').innerHTML='<p class="sub" style="margin-top:12px;font-size:.9rem">Sunucu uyanıyor, birkaç saniye içinde notlar gelecek...</p>'}}
+$('#send').onclick=async()=>{
+ const w=$('#who').value.trim()||'Anonim',t=$('#txt').value.trim();if(!t)return;
+ const b=$('#send');b.disabled=true;b.textContent='Gönderiliyor...';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({w,t})});
+  if(!r.ok)throw 0;const d=await r.json();localStorage.setItem('wall',JSON.stringify(d));$('#txt').value='';renderWall(d)}
+ catch{alert('Sunucu uyanıyor olabilir, birkaç saniye sonra tekrar dene 💗')}
+ finally{b.disabled=false;b.textContent='Duvara Yaz'}};
+loadWall();setInterval(loadWall,4000);
 </script>
 </body>
 </html>
