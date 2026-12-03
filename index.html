@@ -74,6 +74,7 @@ nav a i{display:block;font-style:normal;font-size:1.3rem}
 @keyframes tw{50%{opacity:.8}}
 .fall i{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ff5c8a,#b3124d);opacity:.85;animation:pf linear forwards}
 @keyframes pf{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+#redNote{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px;text-align:center;background:rgba(10,3,6,.94)}#redNote.show{display:flex;animation:pop .4s}#redNote p{font-size:1.5rem;font-weight:800;line-height:1.5;max-width:420px}#redBtn{background:linear-gradient(135deg,#ff2a2a,#b00000);box-shadow:0 8px 24px rgba(255,0,0,.45)}
 footer{padding:80px 20px 100px;text-align:center;color:var(--muted);font-size:.8rem;position:relative;z-index:1}
 </style>
 </head>
@@ -209,6 +210,7 @@ footer{padding:80px 20px 100px;text-align:center;color:var(--muted);font-size:.8
   <a href="#mesaj"><i>♥</i>Sonsuzluk</a>
 </nav>
 
+<div id="redNote"><p>Siteyi siktin aşkım, inadı bırakta şu kırmızı butona bas.</p><button class="btn" id="redBtn">Barışalım</button></div>
 <script>
 const $=s=>document.querySelector(s);
 // Rose intro
@@ -226,13 +228,14 @@ setInterval(()=>{const h=document.createElement('div');h.className='fh';h.textCo
 // Runaway "No" button
 const no=$('#noBtn'),yes=$('#yesBtn'),texts=['Hayır','Emin misin?','Bi düşün','Lütfen ','Yapma ama','Kıyma bana 🖤','Tamam artık bas Evet'];
 let n=0,scale=1;
-function run(e){e.preventDefault();n++;no.textContent=texts[Math.min(n,texts.length-1)];scale+=.18;yes.style.transform=`scale(${scale})`;
+let tries=0,lastT=0;function run(e){e.preventDefault();const now=Date.now();if(now-lastT>350){tries++;lastT=now;if(tries>10){$('#redNote').classList.add('show')}}n++;no.textContent=texts[Math.min(n,texts.length-1)];scale+=.18;yes.style.transform=`scale(${scale})`;
  const r=$('#btnRow').getBoundingClientRect();no.style.position='absolute';
  no.style.left=Math.random()*(r.width-110)+'px';no.style.top=Math.random()*(r.height-50)+'px';}
 no.addEventListener('mouseover',run);no.addEventListener('touchstart',run,{passive:false});no.addEventListener('click',run);
-yes.addEventListener('click',()=>{$('#btnRow').style.display='none';$('#q').style.display='none';$('#final').classList.add('show');
+yes.addEventListener('click',()=>{$('#redNote').classList.remove('show');$('#btnRow').style.display='none';$('#q').style.display='none';$('#final').classList.add('show');
  for(let i=0;i<40;i++)setTimeout(()=>{const h=document.createElement('div');h.className='fh';h.textContent='💖';h.style.left=Math.random()*100+'vw';h.style.fontSize='30px';h.style.animationDuration='4s';$('#hearts').appendChild(h)},i*60);
  localStorage.setItem('baristi','1');});
+$('#redBtn').onclick=()=>yes.click();
 if(localStorage.getItem('baristi')){yes.click()}
 
 // Counter
