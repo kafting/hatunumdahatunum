@@ -214,10 +214,10 @@ footer{padding:80px 20px 100px;text-align:center;color:var(--muted);font-size:.8
 <script>
 const $=s=>document.querySelector(s);
 // Rose intro
-(()=>{const intro=$('#intro');document.body.style.overflow='hidden';
+(()=>{const intro=$('#intro');if(localStorage.getItem('rose_seen')){intro.style.display='none';document.body.style.overflow='';return}document.body.style.overflow='hidden';
  for(let i=0;i<50;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';$('#stars').appendChild(s)}
  setTimeout(()=>{const f=$('#fall');setInterval(()=>{if(intro.classList.contains('out'))return;const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--rot',(Math.random()*720)+'deg');p.style.animationDuration=(5+Math.random()*4)+'s';f.appendChild(p);setTimeout(()=>p.remove(),9500)},450)},1000);
- const close=()=>{intro.classList.add('out');document.body.style.overflow='';sessionStorage.setItem('seen','1')};
+ const close=()=>{intro.classList.add('out');document.body.style.overflow='';localStorage.setItem('rose_seen','1')};
  $('#enterBtn').onclick=close;
  
 })();
