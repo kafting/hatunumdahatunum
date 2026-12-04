@@ -51,6 +51,7 @@ nav a i{display:block;font-style:normal;font-size:1.3rem}
 .final{display:none}
 .final.show{display:block;animation:pop .5s}
 /* ===== rose intro ===== */
+html.no-intro #intro{display:none!important}
 #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#4a0f2e 0,#1d0613 55%,#0b0207 100%);transition:opacity 1.2s ease,visibility 1.2s}
 #intro.out{opacity:0;visibility:hidden}
 #rose{width:min(88vw,62vh,420px);height:auto;max-height:68dvh;overflow:visible;filter:drop-shadow(0 0 40px rgba(255,60,120,.45))}
@@ -77,6 +78,7 @@ nav a i{display:block;font-style:normal;font-size:1.3rem}
 #redNote{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px;text-align:center;background:rgba(10,3,6,.94)}#redNote.show{display:flex;animation:pop .4s}#redNote .btn{min-width:180px}#redNote p{font-size:1.5rem;font-weight:800;line-height:1.5;max-width:420px}#redBtn{background:linear-gradient(135deg,#ff2a2a,#b00000);box-shadow:0 8px 24px rgba(255,0,0,.45)}
 footer{padding:80px 20px 100px;text-align:center;color:var(--muted);font-size:.8rem;position:relative;z-index:1}
 </style>
+<script>try{if(localStorage.getItem('rose_seen')||localStorage.getItem('baristi')||localStorage.getItem('wall')||localStorage.getItem('who')){document.documentElement.classList.add('no-intro')}}catch{}</script>
 </head>
 <body>
 <div id="hearts"></div>
@@ -214,7 +216,7 @@ footer{padding:80px 20px 100px;text-align:center;color:var(--muted);font-size:.8
 <script>
 const $=s=>document.querySelector(s);
 // Rose intro
-(()=>{const intro=$('#intro');if(localStorage.getItem('rose_seen')){intro.style.display='none';document.body.style.overflow='';return}document.body.style.overflow='hidden';
+(()=>{const intro=$('#intro');if(document.documentElement.classList.contains('no-intro')){intro.remove();document.body.style.overflow='';return}try{localStorage.setItem('rose_seen','1')}catch{}document.body.style.overflow='hidden';
  for(let i=0;i<50;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';$('#stars').appendChild(s)}
  setTimeout(()=>{const f=$('#fall');setInterval(()=>{if(intro.classList.contains('out'))return;const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--rot',(Math.random()*720)+'deg');p.style.animationDuration=(5+Math.random()*4)+'s';f.appendChild(p);setTimeout(()=>p.remove(),9500)},450)},1000);
  const close=()=>{intro.classList.add('out');document.body.style.overflow='';localStorage.setItem('rose_seen','1')};
